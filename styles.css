@@ -1,0 +1,321 @@
+/*
+ * AC_TELEMETRY - Design System "MARATHON" (Cyber-Brutalist)
+ * Color Palette:
+ *   Background: #0a0a0a (Deep Void Black)
+ *   Primary: #ccff00 (Acid Lime Green)
+ *   Accents: #8a2be2 (Electric Purple)
+ *   Muted: #333333 (Dark Grey)
+ */
+
+/* === RESET & BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+    color: #ccff00;
+    font-family: 'Courier New', 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, .title {
+    font-family: 'Impact', 'Space Grotesk', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* === LAYOUT === */
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1.5rem;
+    z-index: 1;
+}
+
+/* === SCANLINES EFFECT === */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+}
+
+/* === HALFTONE TEXTURE === */
+.halftone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, #333333 1px, transparent 1px);
+    background-size: 8px 8px;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* === HEADER === */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ccff00;
+    padding: 1rem 1.5rem;
+    background: rgba(10, 10, 10, 0.9);
+}
+
+.title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #ccff00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+    letter-spacing: 0.15em;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #ccff00;
+    background: #333333;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.connected {
+    background: #ccff00;
+    box-shadow: 0 0 8px rgba(204, 255, 0, 0.8);
+    animation: pulse-connected 1.5s infinite;
+}
+
+.status-dot.disconnected {
+    background: #333333;
+    animation: pulse 2s infinite;
+}
+
+.status-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes pulse-connected {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* === TELEMETRY GRID === */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+}
+
+@media (min-width: 768px) {
+    .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 1fr 1fr;
+    }
+    
+    .gear-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* === TELEMETRY CARDS === */
+.telemetry-card {
+    border: 1px solid #ccff00;
+    background: rgba(10, 10, 10, 0.95);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.telemetry-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #8a2be2;
+    opacity: 0.6;
+}
+
+.card-label {
+    font-family: 'Impact', sans-serif;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #8a2be2;
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-family: 'Courier New', 'JetBrains Mono', monospace;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: bold;
+    color: #ccff00;
+    text-shadow: 0 0 15px rgba(204, 255, 0, 0.6);
+    line-height: 1;
+    margin: 0.5rem 0;
+}
+
+.gear-value {
+    font-size: clamp(4rem, 12vw, 8rem);
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.card-unit {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #333333;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+}
+
+/* === PROGRESS BARS === */
+.card-bar {
+    width: 100%;
+    height: 8px;
+    border: 1px solid #333333;
+    background: rgba(51, 51, 51, 0.3);
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ccff00 0%, #8a2be2 100%);
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+.speed-card .bar-fill {
+    background: linear-gradient(90deg, #ccff00 0%, #8a2be2 100%);
+}
+
+.rpm-card .bar-fill {
+    background: linear-gradient(90deg, #8a2be2 0%, #ccff00 100%);
+}
+
+/* === FOOTER === */
+.footer {
+    border: 1px solid #333333;
+    padding: 0.75rem 1rem;
+    background: rgba(10, 10, 10, 0.9);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    color: #333333;
+}
+
+.info-line {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.info-line span:first-child {
+    color: #333333;
+}
+
+.info-line span:last-child {
+    color: #ccff00;
+}
+
+/* === ANIMATIONS === */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.card-value.update {
+    animation: glitch 0.15s;
+}
+
+/* === MOBILE OPTIMIZATIONS === */
+@media (max-width: 480px) {
+    .container {
+        padding: 0.75rem;
+        gap: 1rem;
+    }
+    
+    .header {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .telemetry-card {
+        padding: 1rem;
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* === LANDSCAPE MODE === */
+@media (orientation: landscape) and (max-height: 600px) {
+    .telemetry-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .gear-card {
+        grid-column: auto;
+    }
+}
+

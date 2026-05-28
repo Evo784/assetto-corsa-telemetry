@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AC_TELEMETRY">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Dashboard de télémétrie Assetto Corsa - Cyber-Brutalist HUD">
+    
+    <title>AC_TELEMETRY</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Scanlines Overlay -->
+    <div class="scanlines"></div>
+    
+    <!-- Halftone Texture -->
+    <div class="halftone"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">AC_TELEMETRY</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">CONNECTING...</span>
+            </div>
+        </header>
+        
+        <!-- Telemetry Grid -->
+        <div class="telemetry-grid">
+            <!-- Speed Display -->
+            <div class="telemetry-card speed-card">
+                <div class="card-label">SPEED</div>
+                <div class="card-value" id="speedValue">000</div>
+                <div class="card-unit">KM/H</div>
+                <div class="card-bar">
+                    <div class="bar-fill" id="speedBar"></div>
+                </div>
+            </div>
+            
+            <!-- RPM Display -->
+            <div class="telemetry-card rpm-card">
+                <div class="card-label">RPM</div>
+                <div class="card-value" id="rpmValue">0000</div>
+                <div class="card-unit">RPM</div>
+                <div class="card-bar">
+                    <div class="bar-fill" id="rpmBar"></div>
+                </div>
+            </div>
+            
+            <!-- Gear Display -->
+            <div class="telemetry-card gear-card">
+                <div class="card-label">GEAR</div>
+                <div class="card-value gear-value" id="gearValue">N</div>
+                <div class="card-unit">GEAR</div>
+            </div>
+        </div>
+        
+        <!-- Footer Info -->
+        <footer class="footer">
+            <div class="info-line">
+                <span>SYSTEM_STATUS:</span>
+                <span id="systemStatus">READY</span>
+            </div>
+            <div class="info-line">
+                <span>LATENCY:</span>
+                <span id="latency">-- ms</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
